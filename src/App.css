@@ -1,0 +1,354 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4efe6;
+  color: #222;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.header {
+  background: #25352d;
+  color: white;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.header p {
+  margin: 6px 0 0;
+  color: #d7e4db;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.header-actions button {
+  background: #ffffff;
+  color: #25352d;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  padding: 24px;
+}
+
+.main-panel,
+.friends-sidebar {
+  background: #fffaf1;
+  border: 1px solid #e4dac9;
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.friends-sidebar {
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.section-header p {
+  margin: 6px 0 0;
+  color: #666;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #d8ccb8;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: white;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+.primary-btn {
+  background: #2f6f4e;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: bold;
+}
+
+.danger-btn {
+  background: #9b2226;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+button:not(.primary-btn):not(.danger-btn):not(.event-card):not(.chip) {
+  background: #e5ddcf;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.event-grid,
+.friend-list,
+.bill-list,
+.debt-list {
+  display: grid;
+  gap: 14px;
+}
+
+.event-card {
+  text-align: left;
+  background: white;
+  border: 1px solid #e4dac9;
+  border-radius: 20px;
+  padding: 18px;
+  transition: 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(40, 30, 20, 0.1);
+}
+
+.event-card h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.event-card p {
+  margin: 8px 0;
+  color: #444;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.paid-pill,
+.unpaid-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.paid-pill {
+  background: #d8f3dc;
+  color: #1b5e20;
+}
+
+.unpaid-pill {
+  background: #ffd6d6;
+  color: #8b1a1a;
+}
+
+.form-card,
+.details-card,
+.empty-card,
+.friend-card,
+.friend-mini-card,
+.bill-card,
+.debt-card {
+  background: white;
+  border: 1px solid #e4dac9;
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.form-card {
+  max-width: 760px;
+}
+
+.empty-card {
+  text-align: center;
+  color: #555;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  background: #ebe3d6;
+  color: #222;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #d8ccb8;
+  font-weight: bold;
+}
+
+.chip.selected {
+  background: #b8d8ba;
+  border-color: #2f6f4e;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.friend-card,
+.debt-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.friend-card h3,
+.debt-card h3 {
+  margin: 0;
+}
+
+.friend-card p,
+.bill-card p,
+.muted {
+  color: #666;
+}
+
+.friend-mini-card {
+  margin-bottom: 10px;
+}
+
+.friend-mini-card strong,
+.friend-mini-card span {
+  display: block;
+}
+
+.friend-mini-card span {
+  margin-top: 4px;
+  color: #666;
+  font-size: 14px;
+}
+
+.big-money {
+  font-size: 26px;
+  font-weight: 900;
+  margin: 8px 0 0;
+}
+
+.sms-btn {
+  background: #2f6f4e;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.loading-screen {
+  min-height: 100vh;
+  background: #f4efe6;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #25352d;
+  font-weight: bold;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 6px solid #d8ccb8;
+  border-top-color: #2f6f4e;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 850px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .friends-sidebar {
+    position: static;
+  }
+
+  .section-header,
+  .friend-card,
+  .debt-card,
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
